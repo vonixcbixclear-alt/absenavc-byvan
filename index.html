@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sistem Absensi Siswa | SMKS AVICENA RAJEG</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#1565C0,#42A5F5);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+.container{
+
+width:430px;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0px 10px 30px rgba(0,0,0,.3);
+
+}
+
+.logo{
+
+display:flex;
+justify-content:center;
+align-items:center;
+margin-bottom:20px;
+
+}
+
+.logo img{
+
+width:95px;
+height:95px;
+
+}
+
+h1{
+
+text-align:center;
+font-size:22px;
+color:#0D47A1;
+margin-bottom:5px;
+
+}
+
+h3{
+
+text-align:center;
+font-size:15px;
+color:#666;
+margin-bottom:20px;
+
+}
+
+.note{
+
+background:#E3F2FD;
+padding:12px;
+border-left:5px solid #1976D2;
+border-radius:5px;
+margin-bottom:20px;
+font-size:14px;
+color:#333;
+
+}
+
+label{
+
+display:block;
+margin-top:10px;
+margin-bottom:5px;
+font-weight:bold;
+
+}
+
+input{
+
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:15px;
+outline:none;
+
+}
+
+input:focus{
+
+border:1px solid #1565C0;
+
+}
+
+button{
+
+width:100%;
+padding:13px;
+margin-top:20px;
+background:#1565C0;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#0D47A1;
+
+}
+
+.footer{
+
+margin-top:20px;
+text-align:center;
+font-size:12px;
+color:#888;
+
+}
+
+#menu,
+#surat{
+
+display:none;
+
+}
+
+.logout{
+
+background:#d32f2f;
+
+}
+
+.logout:hover{
+
+background:#b71c1c;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<div class="container" id="login">
+
+<div class="logo">
+
+<img src="logo.png" alt="Logo SMKS AVICENA RAJEG">
+
+</div>
+
+<h1>SMKS AVICENA RAJEG</h1>
+
+<h3>SISTEM ABSENSI SISWA</h3>
+
+<div class="note">
+
+Silakan login menggunakan akun yang telah diberikan oleh pihak sekolah.
+
+</div>
+
+<label>Username</label>
+
+<input
+type="text"
+id="username"
+placeholder="Masukkan Username">
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+placeholder="Masukkan Password">
+
+<button onclick="login()">
+
+LOGIN
+
+</button>
+
+<div class="footer">
+
+© 2026 SMKS AVICENA RAJEG<br>
+Sistem Absensi Siswa
+
+</div>
+
+</div>
+<!-- ================= MENU ABSENSI ================= -->
+
+<div class="container" id="menu">
+
+    <div class="logo">
+        <img src="logo.png" alt="Logo SMKS AVICENA RAJEG">
+    </div>
+
+    <h1>SMKS AVICENA RAJEG</h1>
+    <h3>MENU ABSENSI SISWA</h3>
+
+
+    <div class="note">
+        Selamat datang di Sistem Absensi Siswa.
+        Pastikan data yang diisi sudah benar sebelum menekan tombol <b>SELESAI</b>.
+    </div>
+
+    <label>Nama Siswa</label>
+    <input
+        type="text"
+        id="nama"
+        readonly>
+
+    <label>Kelas</label>
+
+    <select id="kelas">
+
+        <option value="">-- PILIH KELAS --</option>
+
+        <option>X TKJ 1</option>
+        <option>X TKJ 2</option>
+        <option>X TKJ 3</option>
+
+        <option>XI TKJ 1</option>
+        <option>XI TKJ 2</option>
+        <option>XI TKJ 3</option>
+
+        <option>XII TKJ 1</option>
+        <option>XII TKJ 2</option>
+        <option>XII TKJ 3</option>
+
+    </select>
+
+    <label>Tanggal Login</label>
+
+    <input
+        type="text"
+        id="tanggal"
+        readonly>
+
+    <label>Jam Login</label>
+
+    <input
+        type="text"
+        id="jam"
+        readonly>
+
+    <button onclick="buatSurat()">
+        SELESAI
+    </button>
+
+    <button class="logout" onclick="logout()">
+        LOGOUT
+    </button>
+
+</div>
+
+<!-- ================= SURAT ABSEN ================= -->
+
+<div class="container" id="surat">
+
+    <div class="logo">
+        <img src="logo.png" alt="Logo SMKS AVICENA RAJEG">
+    </div>
+
+    <h1>SMKS AVICENA RAJEG</h1>
+    <h3>SURAT ABSEN SISWA</h3>
+
+    <div class="surat">
+
+        <p style="text-align:center;">
+            <b>SURAT KETERANGAN ABSENSI SISWA</b>
+        </p>
+
+        <hr><br>
+
+        <p style="text-align:justify;line-height:24px;">
+
+            Yang bertanda tangan di bawah ini menerangkan bahwa siswa berikut telah melakukan absensi melalui Sistem Absensi Siswa SMKS AVICENA RAJEG.
+
+        </p>
+
+        <br>
+
+        <table width="100%" cellpadding="6">
+
+            <tr>
+                <td width="35%"><b>Nama</b></td>
+                <td>: <span id="sNama"></span></td>
+            </tr>
+
+            <tr>
+                <td><b>Kelas</b></td>
+                <td>: <span id="sKelas"></span></td>
+            </tr>
+
+            <tr>
+                <td><b>Tanggal</b></td>
+                <td>: <span id="sTanggal"></span></td>
+            </tr>
+
+            <tr>
+                <td><b>Jam Masuk</b></td>
+                <td>: <span id="sJam"></span></td>
+            </tr>
+
+        </table>
+
+        <br>
+
+        <p style="text-align:justify;line-height:24px;">
+
+            Surat ini diterbitkan secara otomatis oleh Sistem Absensi SMKS AVICENA RAJEG sebagai bukti bahwa siswa telah melakukan absensi pada tanggal dan jam yang tercatat pada sistem.
+
+        </p>
+
+        <br><br>
+
+        <table width="100%">
+
+            <tr>
+
+                <td align="left">
+
+                    Mengetahui,
+
+                    <br>
+
+                    Wali Kelas
+
+                    <br><br><br><br>
+
+                    _____________________
+
+                </td>
+
+                <td align="right">
+
+                    Petugas
+
+                    <br><br><br><br>
+
+                    _____________________
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <button onclick="window.print()">
+        🖨 CETAK SURAT
+    </button>
+
+    <button class="logout" onclick="logout()">
+        ⬅ KEMBALI KE LOGIN
+    </button>
+
+</div>
+<script>
+
+// ===============================
+// DATA AKUN SISWA
+// ===============================
+
+const akunSiswa = {
+
+    evan: {
+        password: "Evan@2026",
+        nama: "EVAN CANDRA SADEWA"
+    },
+
+    aidil: {
+        password: "Aidil@2026",
+        nama: "AIDIL FITRAH RAMADHAN"
+    },
+
+    langit: {
+        password: "Langit@2026",
+        nama: "LANGIT AGUNG"
+    },
+
+    fikri: {
+        password: "Fikri@2026",
+        nama: "MUHAMMAD FIKRI MAULANA"
+    }
+
+};
+
+let siswaLogin = "";
+
+// ===============================
+// LOGIN
+// ===============================
+
+function login(){
+
+    const username = document
+    .getElementById("username")
+    .value
+    .trim()
+    .toLowerCase();
+
+    const password = document
+    .getElementById("password")
+    .value;
+
+    if(
+        akunSiswa[username] &&
+        akunSiswa[username].password === password
+    ){
+
+        siswaLogin = akunSiswa[username].nama;
+
+        document.getElementById("nama").value = siswaLogin;
+
+        document.getElementById("login").style.display = "none";
+        document.getElementById("menu").style.display = "block";
+
+        tampilkanWaktu();
+
+    }else{
+
+        alert("Username atau Password salah!");
+
+    }
+
+}
+
+// ===============================
+// TANGGAL & JAM OTOMATIS
+// ===============================
+
+function tampilkanWaktu(){
+
+    const sekarang = new Date();
+
+    const tanggal = sekarang.toLocaleDateString(
+        "id-ID",
+        {
+            weekday:"long",
+            day:"numeric",
+            month:"long",
+            year:"numeric"
+        }
+    );
+
+    const jam = sekarang.toLocaleTimeString(
+        "id-ID",
+        {
+            hour:"2-digit",
+            minute:"2-digit",
+            second:"2-digit"
+        }
+    );
+
+    document.getElementById("tanggal").value = tanggal;
+    document.getElementById("jam").value = jam;
+
+}
+
+// ===============================
+// BUAT SURAT
+// ===============================
+
+function buatSurat(){
+
+    const kelas = document
+    .getElementById("kelas")
+    .value;
+
+    if(kelas === ""){
+
+        alert("Silakan pilih kelas terlebih dahulu.");
+        return;
+
+    }
+
+    document.getElementById("sNama").textContent = siswaLogin;
+    document.getElementById("sKelas").textContent = kelas;
+    document.getElementById("sTanggal").textContent =
+    document.getElementById("tanggal").value;
+
+    document.getElementById("sJam").textContent =
+    document.getElementById("jam").value;
+
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("surat").style.display = "block";
+
+}
+
+// ===============================
+// LOGOUT
+// ===============================
+
+function logout(){
+
+    document.getElementById("login").style.display = "block";
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("surat").style.display = "none";
+
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+
+    document.getElementById("nama").value = "";
+    document.getElementById("kelas").selectedIndex = 0;
+    document.getElementById("tanggal").value = "";
+    document.getElementById("jam").value = "";
+
+    siswaLogin = "";
+
+}
+
+// ===============================
+// LOGIN DENGAN TOMBOL ENTER
+// ===============================
+
+document.addEventListener("keydown",function(e){
+
+    if(e.key === "Enter"){
+
+        if(
+            document.getElementById("login").style.display !== "none"
+        ){
+
+            login();
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
